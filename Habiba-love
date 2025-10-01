@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Habiba</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #ffdee9, #b5fffc);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+    }
+    .container {
+      text-align: center;
+    }
+    .envelope {
+      width: 200px;
+      height: 120px;
+      background: #ff4d6d;
+      position: relative;
+      margin: 0 auto;
+      cursor: pointer;
+      transition: transform 0.5s;
+    }
+    .envelope:before, .envelope:after {
+      content: '';
+      position: absolute;
+      border-style: solid;
+      border-width: 60px 100px;
+      border-color: transparent transparent #ff4d6d transparent;
+      top: -60px;
+      left: 0;
+    }
+    .envelope:after {
+      border-color: #ff758f transparent transparent transparent;
+      top: 0;
+      transform-origin: top;
+      transition: transform 0.7s;
+    }
+    .envelope.open:after {
+      transform: rotateX(180deg);
+    }
+    .letter {
+      max-width: 400px;
+      margin: 20px auto;
+      padding: 20px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      display: none;
+      animation: fadeIn 1s;
+    }
+    .gallery {
+      display: none;
+      margin-top: 20px;
+    }
+    .gallery img {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    button {
+      padding: 10px 20px;
+      background: #ff4d6d;
+      border: none;
+      color: white;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 15px;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #ff758f;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="envelope" id="envelope"></div>
+    <div class="letter" id="letter">
+      <h2>My Dearest Habiba 💖</h2>
+      <p>Habiba, my love,<br><br>
+      Every day with you feels like a gift from Allah. You are my peace, my laughter, my safe place. Even when I am far, my heart is wrapped around you. I want you to know that nothing in this world could make me let go of you. You are my home, my forever, the one I turn to in every thought and prayer.<br><br>
+      I love you endlessly, and I promise, wherever life takes us, my heart will always beat beside yours.<br><br>
+      — Your Motaz 💌</p>
+      <button id="showGallery">Reveal Our Memories 📸</button>
+      <div class="gallery" id="gallery">
+        <img src="8899BD6B-9413-480E-B9B4-D7BD00E4A238.jpeg" alt="Memory 1">
+        <img src="26EF2C86-23F4-4FB0-98A0-B8DFEFA595B3.jpeg" alt="Memory 2">
+        <img src="58372CA1-22A0-4CD4-8964-E507AB99CEE9.jpeg" alt="Memory 3">
+      </div>
+    </div>
+  </div>
+
+  <audio id="bgMusic" autoplay loop>
+    <source src="love.mp3" type="audio/mpeg">
+    Your browser does not support audio.
+  </audio>
+
+  <script>
+    const envelope = document.getElementById('envelope');
+    const letter = document.getElementById('letter');
+    const galleryBtn = document.getElementById('showGallery');
+    const gallery = document.getElementById('gallery');
+    const music = document.getElementById('bgMusic');
+
+    envelope.addEventListener('click', () => {
+      envelope.classList.add('open');
+      setTimeout(() => {
+        letter.style.display = 'block';
+        music.play();
+      }, 800);
+    });
+
+    galleryBtn.addEventListener('click', () => {
+      gallery.style.display = 'block';
+      galleryBtn.style.display = 'none';
+    });
+  </script>
+</body>
+</html>
